@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лазурь — бассейн для всей семьи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --deep:#06364f; --water:#12a9c4; --foam:#eafafc; --bg:#f4fcfd; --card:#ffffff;
+  --ink:#0b2a3a; --muted:#4d6b78; --coral:#ff6f4f; --line:#cfe9ee; --hero-a:#bff0f6; --hero-b:#38bcd3; --hero-c:#0a5a7c;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --deep:#d9f6fb; --water:#37c6dd; --foam:#0d2f40; --bg:#071d29; --card:#0d2c3b; --ink:#e6f6fa; --muted:#93b5c1; --coral:#ff8465; --line:#1b4558; --hero-a:#0b3b52; --hero-b:#0a587a; --hero-c:#052434;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --deep:#d9f6fb; --water:#37c6dd; --foam:#0d2f40; --bg:#071d29; --card:#0d2c3b; --ink:#e6f6fa; --muted:#93b5c1; --coral:#ff8465; --line:#1b4558; --hero-a:#0b3b52; --hero-b:#0a587a; --hero-c:#052434;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,"Segoe UI",system-ui,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Unbounded,"Trebuchet MS",sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:28px 0 0;background:linear-gradient(180deg,var(--hero-a) 0%,var(--hero-b) 45%,var(--hero-c) 100%)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:3}
+.logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:20px;text-decoration:none;color:#06364f}
+.nav a.tel{background:#fff;color:#06364f;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px;font-size:15px}
+.hero-body{position:relative;z-index:3;padding:70px 0 40px;max-width:640px}
+.hero h1{font-size:clamp(34px,7.2vw,64px);font-weight:700;color:#fff;text-shadow:0 2px 24px rgba(6,54,79,.35)}
+.hero p{font-size:19px;max-width:500px;margin:22px 0 30px;color:#eafcff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:15px 26px;border-radius:99px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--coral);color:#fff}
+.btn.ghost{border:2px solid rgba(255,255,255,.8);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* lane ropes: the memorable element */
+.lanes{position:absolute;inset:0;z-index:1;pointer-events:none}
+.lane{position:absolute;left:-10%;width:130%;height:14px;
+  background:repeating-linear-gradient(90deg,#ff6f4f 0 36px,#fff 36px 72px,#12a9c4 72px 108px,#fff 108px 144px);
+  border-radius:8px;opacity:.55;box-shadow:0 6px 10px rgba(6,54,79,.25);animation:drift 14s linear infinite}
+.lane:nth-child(1){top:34%;transform:rotate(-3deg)}
+.lane:nth-child(2){top:50%;transform:rotate(-3deg);animation-duration:18s}
+.lane:nth-child(3){top:66%;transform:rotate(-3deg);animation-duration:12s}
+@keyframes drift{from{background-position:0 0}to{background-position:144px 0}}
+.caustic{position:absolute;inset:0;z-index:1;opacity:.28;mix-blend-mode:soft-light;
+  background:
+   radial-gradient(ellipse 120px 50px at 20% 30%,#fff,transparent 70%),
+   radial-gradient(ellipse 160px 60px at 70% 20%,#fff,transparent 70%),
+   radial-gradient(ellipse 140px 55px at 45% 60%,#fff,transparent 70%),
+   radial-gradient(ellipse 180px 70px at 85% 70%,#fff,transparent 70%);
+  animation:shimmer 9s ease-in-out infinite alternate}
+@keyframes shimmer{to{transform:translate(-3%,4%) scale(1.08)}}
+.waves{position:relative;z-index:2;display:block;width:100%;height:70px;margin-top:-1px}
+.waves path{fill:var(--bg)}
+.wave-anim{animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(-40px)}}
+
+section{padding:70px 0}
+h2{font-size:clamp(26px,4.6vw,38px);color:var(--deep);margin-bottom:14px}
+.lead{max-width:560px;color:var(--muted);margin:0 0 36px}
+
+/* facts */
+.facts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px}
+.fact.big{background:var(--deep);color:var(--bg);border:0}
+.fact.big h3{color:var(--bg)}
+.fact h3{font-size:44px;color:var(--water);margin-bottom:6px}
+.fact.big h3{color:#7fe3f1;font-size:56px}
+.fact p{margin:0;color:var(--muted)}
+.fact.big p{color:var(--bg);opacity:.85}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.svc div{padding:24px;border-radius:24px;background:var(--foam);border:1px solid var(--line)}
+.svc div:nth-child(2){border-radius:24px 24px 24px 80px}
+.svc div:nth-child(3){border-radius:80px 24px 24px 24px}
+.svc h3{font-size:18px;margin-bottom:8px;color:var(--deep)}
+.svc p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* schedule */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:Unbounded,sans-serif;font-weight:500;font-size:14px;color:var(--deep)}
+tr:last-child td{border-bottom:0}
+td b{color:var(--coral)}
+
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;align-items:end}
+.price{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px}
+.price.hot{background:linear-gradient(160deg,var(--water),var(--deep));color:#fff;border:0;padding-top:42px;padding-bottom:36px}
+.price h3{font-size:17px;font-weight:500}
+.price .sum{font-family:Unbounded,sans-serif;font-size:32px;font-weight:700;margin:12px 0 6px}
+.price p{margin:0;font-size:15px;opacity:.8}
+
+/* contacts */
+.contact{background:var(--deep);color:var(--bg);border-radius:36px;padding:48px 36px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
+.contact h2{color:var(--bg)}
+.contact p{margin:0 0 10px}
+.contact a.btn{margin-top:14px}
+.contact .meta{display:grid;gap:14px;align-content:center}
+.contact .meta div{border-left:3px solid var(--coral);padding-left:14px}
+.contact small{display:block;opacity:.7;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 40px}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr;padding:34px 24px}
+  .hero-body{padding-top:48px}
+  section{padding:52px 0}
+}
+.bubbles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.bubbles span{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 60%,rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.6);animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:1}50%{transform:translate(14px,-260px) scale(1)}100%{transform:translate(-10px,-620px) scale(1.1);opacity:0}}
+.swimmer{position:absolute;z-index:2;top:57%;left:0;width:150px;pointer-events:none;animation:cross 16s linear infinite}
+.swimmer svg{display:block;animation:bob 1.2s ease-in-out infinite alternate;overflow:visible}
+.arm{transform-origin:84px 22px;animation:stroke .9s linear infinite}
+@keyframes cross{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 60px))}}
+@keyframes bob{to{transform:translateY(5px)}}
+@keyframes stroke{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lanes" aria-hidden="true"><i class="lane"></i><i class="lane"></i><i class="lane"></i></div>
+  <div class="caustic" aria-hidden="true"></div>
+  <div class="swimmer" aria-hidden="true">
+    <svg viewBox="0 0 150 50" width="150" height="50">
+      <path d="M0 34 Q20 28 40 34 T80 34" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+      <ellipse cx="70" cy="30" rx="38" ry="8" fill="#ff6f4f"/>
+      <circle cx="112" cy="26" r="9" fill="#ffd9b8"/>
+      <path d="M103 24 A9 9 0 0 1 121 24 Z" fill="#fff"/>
+      <g class="arm"><line x1="84" y1="22" x2="84" y2="4" stroke="#ffd9b8" stroke-width="6" stroke-linecap="round"/></g>
+      <path d="M-6 40 Q-2 36 4 40 M-14 34 Q-10 30 -4 34" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="#top">Лазурь</a>
+      <a class="tel" href="tel:+78005550142">8 800 555-01-42</a>
+    </nav>
+    <div class="hero-body" id="top">
+      <h1>Плавать — значит дышать глубже</h1>
+      <p>Бассейн для взрослых и детей: чистая вода, тёплый воздух и тренеры, которые помогут не бояться глубины.</p>
+      <div class="btns">
+        <a class="btn main" href="#contacts">Записаться на пробное</a>
+        <a class="btn ghost" href="#schedule">Расписание</a>
+      </div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path class="wave-anim" d="M-60 40 C 60 10, 160 10, 280 40 S 500 70, 620 40 S 840 10, 960 40 S 1180 70, 1300 40 V70 H-60Z"/>
+  </svg>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Вода, в которую хочется вернуться</h2>
+    <p class="lead">Мы очищаем воду озоном и минимальным количеством хлора, поэтому после занятий не сохнет кожа и не краснеют глаза.</p>
+    <div class="facts">
+      <div class="fact big"><h3>25 м</h3><p>Спортивная чаша на шесть дорожек, глубина от 1,2 до 2,0 метра.</p></div>
+      <div class="fact"><h3>29°</h3><p>Температура воды круглый год.</p></div>
+      <div class="fact"><h3>12</h3><p>Лет опыта у наших тренеров.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Что у нас есть</h2>
+    <p class="lead">Занятия для любого уровня: от первого погружения до подготовки к соревнованиям.</p>
+    <div class="svc">
+      <div><h3>Свободное плавание</h3><p>Приходите в удобное время и плывите в своём темпе на отдельной дорожке.</p></div>
+      <div><h3>Группы для детей</h3><p>С 4 лет. Учим держаться на воде, нырять и плавать четырьмя стилями.</p></div>
+      <div><h3>Аквааэробика</h3><p>Мягкая нагрузка без вреда для суставов. Подходит после травм и в любом возрасте.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2>Расписание</h2>
+    <p class="lead">Запись на групповые занятия обязательна, свободное плавание без записи.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Время</th><th>Пн, Ср, Пт</th><th>Вт, Чт</th><th>Сб, Вс</th></tr></thead>
+        <tbody>
+          <tr><td>07:00–09:00</td><td>Свободное плавание</td><td>Свободное плавание</td><td>Закрыто</td></tr>
+          <tr><td>10:00–12:00</td><td>Аквааэробика</td><td>Свободное плавание</td><td><b>Дети 4–7 лет</b></td></tr>
+          <tr><td>17:00–19:00</td><td><b>Дети 8–12 лет</b></td><td>Взрослые группы</td><td>Свободное плавание</td></tr>
+          <tr><td>19:00–22:00</td><td>Свободное плавание</td><td>Свободное плавание</td><td>Свободное плавание</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Стоимость</h2>
+    <p class="lead">Первое занятие со скидкой, а абонемент можно заморозить на время отпуска или болезни.</p>
+    <div class="prices">
+      <div class="price"><h3>Разовое посещение</h3><div class="sum">700 ₽</div><p>60 минут в бассейне</p></div>
+      <div class="price hot"><h3>Абонемент на месяц</h3><div class="sum">4 900 ₽</div><p>8 занятий, заморозка до 14 дней</p></div>
+      <div class="price"><h3>Детская группа</h3><div class="sum">3 800 ₽</div><p>8 занятий с тренером</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Приходите попробовать</h2>
+        <p>Позвоните или напишите, и мы подберём удобное время. Полотенце и шапочку можно взять у нас.</p>
+        <a class="btn main" href="tel:+78005550142">Позвонить</a>
+      </div>
+      <div class="meta">
+        <div><small>Адрес</small>г. Москва, ул. Морская, 12</div>
+        <div><small>Работаем</small>Пн–Пт 07:00–22:00, Сб–Вс 10:00–20:00</div>
+        <div><small>Почта</small><a href="mailto:hello@lazur-pool.ru">hello@lazur-pool.ru</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Бассейн «Лазурь»</footer>
+<script>
+(function(){
+  var box=document.getElementById('bubbles');
+  if(!box)return;
+  for(var i=0;i<18;i++){
+    var b=document.createElement('span'),s=8+Math.random()*22;
+    b.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(7+Math.random()*8)+'s;animation-delay:-'+(Math.random()*12)+'s';
+    box.appendChild(b);
+  }
+})();
+</script>
+</body>
+</html>
